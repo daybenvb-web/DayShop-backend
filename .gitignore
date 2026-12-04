@@ -15,3 +15,7 @@ npm-debug.log*
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Cliente generado por Prisma
+generated/
+

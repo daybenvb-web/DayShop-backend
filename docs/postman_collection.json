@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Tienda - CRUD Productos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "idProducto",
+      "value": "1"
+    },
+    {
+      "key": "idUsuario",
+      "value": "2"
+    },
+    {
+      "key": "idCategoria",
+      "value": "1"
+    },
+    {
+      "key": "idDireccion",
+      "value": "1"
+    },
+    {
+      "key": "idCarritoItem",
+      "value": "1"
+    },
+    {
+      "key": "idPedido",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar productos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos"
+      }
+    },
+    {
+      "name": "Obtener producto",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/productos/{{idProducto}}"
+      }
+    },
+    {
+      "name": "Crear producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Capuchino\",\n  \"descripcion\": \"Capuchino de 8 oz\",\n  \"precio\": 6500,\n  \"stock\": 40,\n  \"id_categoria\": 1,\n  \"disponible\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/productos"
+      }
+    },
+    {
+      "name": "Actualizar producto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"precio\": 7000,\n  \"stock\": 25\n}"
+        },
+        "url": "{{baseUrl}}/api/productos/{{idProducto}}"
+      }
+    },
+    {
+      "name": "Eliminar producto",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/productos/{{idProducto}}"
+      }
+    },
+    {
+      "name": "1. POST categoría",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Bebidas calientes\",\n  \"descripcion\": \"Cafés y tés\",\n  \"activa\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/categorias"
+      }
+    },
+    {
+      "name": "2. POST usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre_completo\": \"Ana Gómez\",\n  \"correo\": \"ana@example.com\",\n  \"password\": \"Ana123*\",\n  \"telefono\": \"3001112233\",\n  \"rol\": \"CLIENTE\"\n}"
+        },
+        "url": "{{baseUrl}}/api/usuarios"
+      }
+    },
+    {
+      "name": "3. POST dirección de envío",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_usuario\": {{idUsuario}},\n  \"etiqueta\": \"Casa\",\n  \"direccion_linea\": \"Calle 50 #10-20\",\n  \"referencia\": \"Apto 301\",\n  \"ciudad\": \"Bogotá\",\n  \"es_predeterminada\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/direcciones-envio"
+      }
+    },
+    {
+      "name": "4. POST carrito item",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_usuario\": {{idUsuario}},\n  \"id_producto\": {{idProducto}},\n  \"cantidad\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/carrito-items"
+      }
+    },
+    {
+      "name": "5. POST pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_usuario\": {{idUsuario}},\n  \"id_direccion\": {{idDireccion}},\n  \"costo_envio\": 5000,\n  \"estado\": \"PENDIENTE\",\n  \"items\": [\n    { \"id_producto\": {{idProducto}}, \"cantidad\": 2 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/pedidos"
+      }
+    },
+    {
+      "name": "6. PUT categoría",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"descripcion\": \"Cafés, tés e infusiones\",\n  \"activa\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/categorias/{{idCategoria}}"
+      }
+    },
+    {
+      "name": "7. PUT usuario",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre_completo\": \"Ana María Gómez\",\n  \"telefono\": \"3009998877\"\n}"
+        },
+        "url": "{{baseUrl}}/api/usuarios/{{idUsuario}}"
+      }
+    },
+    {
+      "name": "8. PUT dirección de envío",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"referencia\": \"Apto 502\",\n  \"ciudad\": \"Medellín\",\n  \"es_predeterminada\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/direcciones-envio/{{idDireccion}}"
+      }
+    },
+    {
+      "name": "9. PUT carrito item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 5\n}"
+        },
+        "url": "{{baseUrl}}/api/carrito-items/{{idCarritoItem}}"
+      }
+    },
+    {
+      "name": "10. PUT pedido",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"ENVIADO\",\n  \"costo_envio\": 7000,\n  \"items\": [\n    { \"id_producto\": {{idProducto}}, \"cantidad\": 1 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/pedidos/{{idPedido}}"
+      }
+    },
+    {
+      "name": "11. GET categorías",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/categorias" }
+    },
+    {
+      "name": "12. GET usuarios",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/usuarios" }
+    },
+    {
+      "name": "13. GET direcciones de envío",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/direcciones-envio" }
+    },
+    {
+      "name": "14. GET carrito items",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/carrito-items" }
+    },
+    {
+      "name": "15. GET pedidos",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pedidos" }
+    },
+    {
+      "name": "16. DELETE categoría",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categorias/{{idCategoria}}" }
+    },
+    {
+      "name": "17. DELETE usuario",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/usuarios/{{idUsuario}}" }
+    },
+    {
+      "name": "18. DELETE dirección de envío",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/direcciones-envio/{{idDireccion}}" }
+    },
+    {
+      "name": "19. DELETE carrito item",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/carrito-items/{{idCarritoItem}}" }
+    },
+    {
+      "name": "20. DELETE pedido",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/pedidos/{{idPedido}}" }
+    }
+  ]
+}

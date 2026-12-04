@@ -1,46 +1,41 @@
-require("dotenv").config();
-const express = require("express"); //es la forma clasica de importar express con node
-const swaggerUi = require("swagger-ui-express");
-const openapi = require("./docs/openapi.js");
+import "dotenv/config";
+import express from "express";
+import swaggerUi from "swagger-ui-express";
+import openapi from "./docs/openapi.js";
+import prisma from "./src/prisma.js";
+import productosRoutes from "./src/routes/productos.routes.js";
+import categoriasRoutes from "./src/routes/categorias.routes.js";
+import usuariosRoutes from "./src/routes/usuarios.routes.js";
+import direccionesRoutes from "./src/routes/direcciones.routes.js";
+import carritoRoutes from "./src/routes/carrito.routes.js";
+import pedidosRoutes from "./src/routes/pedidos.routes.js";
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+const routers = [productosRoutes, categoriasRoutes, usuariosRoutes, direccionesRoutes, carritoRoutes, pedidosRoutes];
 
-//Documentacion de la API
+app.use(express.json());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi));
+app.get("/", (req, res) => res.redirect("/api-docs"));
+routers.forEach((router) => app.use(router));
 
-app.get("/", (req, res) => {
-res.redirect("/api-docs");
-});
-
-//req(request) res(response) res.json(respuesta en formato JSON)
-//arrow function
-app.get("/api/saludo", (req, res) => {
-res.json({ mensaje: "Hola desde mi API" });
-});
-
-app.get("/api/yo", (req, res) => {
-res.json({
-    nombre: "Ardey",
-    carrera: "Ingeniería de Software"
-});
-});
-
+app.get("/api/saludo", (req, res) => res.json({ mensaje: "Hola desde mi API" }));
+app.get("/api/yo", (req, res) => res.json({ nombre: "Ardey", carrera: "Ingeniería de Software" }));
 app.get("/api/edad/:anio", (req, res) => {
-const Año  = Number(req.params.anio);
-const añoActual = new Date().getFullYear();
-
-if (!Number.isInteger(Año) || Año < 1900 || Año > añoActual) {
-    return res.status(400).json({ error: "El año de nacimiento debe ser un número válido" });
-}
-
-res.json({
-    "año": Año,
-    edad: añoActual - Año
+  const anio = Number(req.params.anio);
+  const actual = new Date().getFullYear();
+  if (!Number.isInteger(anio) || anio < 1900 || anio > actual) return res.status(400).json({ error: "El año de nacimiento debe ser un número válido" });
+  res.json({ año: anio, edad: actual - anio });
 });
+app.get("/api/db-health", async (req, res) => {
+  try { const rows = await prisma.$queryRaw`SELECT NOW() AS ahora`; res.json({ ok: true, ahora: rows[0].ahora }); }
+  catch (error) { res.status(500).json({ ok: false, error: error.message }); }
 });
 
-app.use((req, res) => {
-res.status(404).json({ error: "Ruta no encontrada" });
+app.use((req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
+app.use((err, req, res, next) => {
+  console.error(err);
+  const status = err.status || 500;
+  res.status(status).json({ error: status === 500 ? "Error interno del servidor" : err.message, ...(err.detalles ? { detalles: err.detalles } : {}), detalle: err.message });
 });
-
-app.listen(PORT, ()=> console.log("API lista"));
+app.listen(PORT, () => console.log("API lista"));

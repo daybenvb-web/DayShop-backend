@@ -1,0 +1,113 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../../generated"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model usuarios {
+  id_usuario      Int      @id @default(autoincrement())
+  nombre_completo String   @db.VarChar(120)
+  correo          String   @unique @db.VarChar(120)
+  password_hash   String   @db.VarChar(255)
+  telefono        String?  @db.VarChar(20)
+  rol             String   @db.VarChar(20)
+  fecha_registro  DateTime @default(now()) @db.Timestamp(6)
+
+  direcciones_envio direcciones_envio[]
+  carrito_items     carrito_items[]
+  pedidos           pedidos[]
+}
+
+model direcciones_envio {
+  id_direccion      Int     @id @default(autoincrement())
+  id_usuario        Int
+  etiqueta          String? @db.VarChar(50)
+  direccion_linea   String  @db.VarChar(200)
+  referencia        String? @db.VarChar(200)
+  ciudad            String  @db.VarChar(80)
+  es_predeterminada Boolean @default(false)
+
+  usuario usuarios  @relation(fields: [id_usuario], references: [id_usuario])
+  pedidos pedidos[]
+
+  @@index([id_usuario])
+}
+
+model categorias {
+  id_categoria Int     @id @default(autoincrement())
+  nombre       String  @unique @db.VarChar(80)
+  descripcion  String? @db.Text
+  activa       Boolean @default(true)
+
+  productos productos[]
+}
+
+model productos {
+  id_producto  Int     @id @default(autoincrement())
+  id_categoria Int?
+  nombre       String  @db.VarChar(140)
+  descripcion  String? @db.Text
+  precio       Decimal @db.Decimal(10, 2)
+  stock        Int     @default(0)
+  url_imagen   String? @db.Text
+  disponible   Boolean @default(true)
+
+  categoria      categorias?      @relation(fields: [id_categoria], references: [id_categoria])
+  carrito_items  carrito_items[]
+  detalle_pedido detalle_pedido[]
+
+  @@index([id_categoria])
+}
+
+model carrito_items {
+  id_item     Int      @id @default(autoincrement())
+  id_usuario  Int
+  id_producto Int
+  cantidad    Int      @default(1)
+  agregado_en DateTime @default(now()) @db.Timestamp(6)
+
+  usuario  usuarios  @relation(fields: [id_usuario], references: [id_usuario])
+  producto productos @relation(fields: [id_producto], references: [id_producto])
+
+  @@index([id_usuario])
+  @@index([id_producto])
+}
+
+model pedidos {
+  id_pedido    Int      @id @default(autoincrement())
+  id_usuario   Int
+  id_direccion Int
+  subtotal     Decimal  @db.Decimal(10, 2)
+  costo_envio  Decimal  @default(0.00) @db.Decimal(10, 2)
+  total        Decimal  @db.Decimal(10, 2)
+  estado       String   @db.VarChar(30)
+  creado_en    DateTime @default(now()) @db.Timestamp(6)
+
+  usuario        usuarios          @relation(fields: [id_usuario], references: [id_usuario])
+  direccion      direcciones_envio @relation(fields: [id_direccion], references: [id_direccion])
+  detalle_pedido detalle_pedido[]
+
+  @@index([id_usuario])
+  @@index([id_direccion])
+}
+
+model detalle_pedido {
+  id_detalle      Int     @id @default(autoincrement())
+  id_pedido       Int
+  id_producto     Int
+  cantidad        Int
+  precio_unitario Decimal @db.Decimal(10, 2)
+
+  pedido   pedidos   @relation(fields: [id_pedido], references: [id_pedido])
+  producto productos @relation(fields: [id_producto], references: [id_producto])
+
+  @@index([id_pedido])
+  @@index([id_producto])
+}
