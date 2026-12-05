@@ -111,3 +111,12 @@ model detalle_pedido {
   @@index([id_pedido])
   @@index([id_producto])
 }
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  password  String
+  rol       String   @default("usuario")
+  createdAt DateTime @default(now())
+}

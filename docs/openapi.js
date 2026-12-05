@@ -7,6 +7,52 @@ export default {
     },
 
     paths: {
+        "/api/auth/registro": {
+            post: {
+                tags: ["Auth"],
+                summary: "Registra un nuevo usuario",
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            example: {
+                                nombre_completo: "Ana Gómez",
+                                correo: "ana@example.com",
+                                password: "Ana123*",
+                                telefono: "3001112233"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    201: { description: "Usuario registrado" },
+                    400: { description: "Datos inválidos" },
+                    409: { description: "El correo ya está registrado" }
+                }
+            }
+        },
+        "/api/auth/login": {
+            post: {
+                tags: ["Auth"],
+                summary: "Inicia sesión y devuelve un token JWT",
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            example: {
+                                correo: "ana@example.com",
+                                password: "Ana123*"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    200: { description: "Token JWT generado" },
+                    400: { description: "Datos inválidos" },
+                    401: { description: "Credenciales inválidas" }
+                }
+            }
+        },
         "/api/saludo": {
             get: {
                 tags: ["General"],
@@ -577,6 +623,15 @@ export default {
                     400: { description: "Datos inválidos" },
                     404: { description: "Pedido, dirección o producto no encontrado" }
                 }
+            }
+        }
+    },
+    components: {
+        securitySchemes: {
+            bearerAuth: {
+                type: "http",
+                scheme: "bearer",
+                bearerFormat: "JWT"
             }
         }
     }

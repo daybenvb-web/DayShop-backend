@@ -3,6 +3,7 @@ import express from "express";
 import swaggerUi from "swagger-ui-express";
 import openapi from "./docs/openapi.js";
 import prisma from "./src/prisma.js";
+import authRoutes from "./src/routes/auth.routes.js";
 import productosRoutes from "./src/routes/productos.routes.js";
 import categoriasRoutes from "./src/routes/categorias.routes.js";
 import usuariosRoutes from "./src/routes/usuarios.routes.js";
@@ -12,7 +13,7 @@ import pedidosRoutes from "./src/routes/pedidos.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const routers = [productosRoutes, categoriasRoutes, usuariosRoutes, direccionesRoutes, carritoRoutes, pedidosRoutes];
+const routers = [authRoutes, productosRoutes, categoriasRoutes, usuariosRoutes, direccionesRoutes, carritoRoutes, pedidosRoutes];
 
 app.use(express.json());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi));
