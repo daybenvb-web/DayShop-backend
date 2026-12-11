@@ -235,6 +235,7 @@ export type usuariosWhereInput = {
   direcciones_envio?: Prisma.Direcciones_envioListRelationFilter
   carrito_items?: Prisma.Carrito_itemsListRelationFilter
   pedidos?: Prisma.PedidosListRelationFilter
+  resenas?: Prisma.ResenasListRelationFilter
 }
 
 export type usuariosOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type usuariosOrderByWithRelationInput = {
   direcciones_envio?: Prisma.direcciones_envioOrderByRelationAggregateInput
   carrito_items?: Prisma.carrito_itemsOrderByRelationAggregateInput
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
+  resenas?: Prisma.resenasOrderByRelationAggregateInput
 }
 
 export type usuariosWhereUniqueInput = Prisma.AtLeast<{
@@ -264,6 +266,7 @@ export type usuariosWhereUniqueInput = Prisma.AtLeast<{
   direcciones_envio?: Prisma.Direcciones_envioListRelationFilter
   carrito_items?: Prisma.Carrito_itemsListRelationFilter
   pedidos?: Prisma.PedidosListRelationFilter
+  resenas?: Prisma.ResenasListRelationFilter
 }, "id_usuario" | "correo">
 
 export type usuariosOrderByWithAggregationInput = {
@@ -304,6 +307,7 @@ export type usuariosCreateInput = {
   direcciones_envio?: Prisma.direcciones_envioCreateNestedManyWithoutUsuarioInput
   carrito_items?: Prisma.carrito_itemsCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosUncheckedCreateInput = {
@@ -317,6 +321,7 @@ export type usuariosUncheckedCreateInput = {
   direcciones_envio?: Prisma.direcciones_envioUncheckedCreateNestedManyWithoutUsuarioInput
   carrito_items?: Prisma.carrito_itemsUncheckedCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosUpdateInput = {
@@ -329,6 +334,7 @@ export type usuariosUpdateInput = {
   direcciones_envio?: Prisma.direcciones_envioUpdateManyWithoutUsuarioNestedInput
   carrito_items?: Prisma.carrito_itemsUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosUncheckedUpdateInput = {
@@ -342,6 +348,7 @@ export type usuariosUncheckedUpdateInput = {
   direcciones_envio?: Prisma.direcciones_envioUncheckedUpdateManyWithoutUsuarioNestedInput
   carrito_items?: Prisma.carrito_itemsUncheckedUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosCreateManyInput = {
@@ -478,6 +485,20 @@ export type usuariosUpdateOneRequiredWithoutPedidosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usuariosUpdateToOneWithWhereWithoutPedidosInput, Prisma.usuariosUpdateWithoutPedidosInput>, Prisma.usuariosUncheckedUpdateWithoutPedidosInput>
 }
 
+export type usuariosCreateNestedOneWithoutResenasInput = {
+  create?: Prisma.XOR<Prisma.usuariosCreateWithoutResenasInput, Prisma.usuariosUncheckedCreateWithoutResenasInput>
+  connectOrCreate?: Prisma.usuariosCreateOrConnectWithoutResenasInput
+  connect?: Prisma.usuariosWhereUniqueInput
+}
+
+export type usuariosUpdateOneRequiredWithoutResenasNestedInput = {
+  create?: Prisma.XOR<Prisma.usuariosCreateWithoutResenasInput, Prisma.usuariosUncheckedCreateWithoutResenasInput>
+  connectOrCreate?: Prisma.usuariosCreateOrConnectWithoutResenasInput
+  upsert?: Prisma.usuariosUpsertWithoutResenasInput
+  connect?: Prisma.usuariosWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usuariosUpdateToOneWithWhereWithoutResenasInput, Prisma.usuariosUpdateWithoutResenasInput>, Prisma.usuariosUncheckedUpdateWithoutResenasInput>
+}
+
 export type usuariosCreateWithoutDirecciones_envioInput = {
   nombre_completo: string
   correo: string
@@ -487,6 +508,7 @@ export type usuariosCreateWithoutDirecciones_envioInput = {
   fecha_registro?: Date | string
   carrito_items?: Prisma.carrito_itemsCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosUncheckedCreateWithoutDirecciones_envioInput = {
@@ -499,6 +521,7 @@ export type usuariosUncheckedCreateWithoutDirecciones_envioInput = {
   fecha_registro?: Date | string
   carrito_items?: Prisma.carrito_itemsUncheckedCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosCreateOrConnectWithoutDirecciones_envioInput = {
@@ -526,6 +549,7 @@ export type usuariosUpdateWithoutDirecciones_envioInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   carrito_items?: Prisma.carrito_itemsUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosUncheckedUpdateWithoutDirecciones_envioInput = {
@@ -538,6 +562,7 @@ export type usuariosUncheckedUpdateWithoutDirecciones_envioInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   carrito_items?: Prisma.carrito_itemsUncheckedUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosCreateWithoutCarrito_itemsInput = {
@@ -549,6 +574,7 @@ export type usuariosCreateWithoutCarrito_itemsInput = {
   fecha_registro?: Date | string
   direcciones_envio?: Prisma.direcciones_envioCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosUncheckedCreateWithoutCarrito_itemsInput = {
@@ -561,6 +587,7 @@ export type usuariosUncheckedCreateWithoutCarrito_itemsInput = {
   fecha_registro?: Date | string
   direcciones_envio?: Prisma.direcciones_envioUncheckedCreateNestedManyWithoutUsuarioInput
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosCreateOrConnectWithoutCarrito_itemsInput = {
@@ -588,6 +615,7 @@ export type usuariosUpdateWithoutCarrito_itemsInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   direcciones_envio?: Prisma.direcciones_envioUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosUncheckedUpdateWithoutCarrito_itemsInput = {
@@ -600,6 +628,7 @@ export type usuariosUncheckedUpdateWithoutCarrito_itemsInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   direcciones_envio?: Prisma.direcciones_envioUncheckedUpdateManyWithoutUsuarioNestedInput
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosCreateWithoutPedidosInput = {
@@ -611,6 +640,7 @@ export type usuariosCreateWithoutPedidosInput = {
   fecha_registro?: Date | string
   direcciones_envio?: Prisma.direcciones_envioCreateNestedManyWithoutUsuarioInput
   carrito_items?: Prisma.carrito_itemsCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosUncheckedCreateWithoutPedidosInput = {
@@ -623,6 +653,7 @@ export type usuariosUncheckedCreateWithoutPedidosInput = {
   fecha_registro?: Date | string
   direcciones_envio?: Prisma.direcciones_envioUncheckedCreateNestedManyWithoutUsuarioInput
   carrito_items?: Prisma.carrito_itemsUncheckedCreateNestedManyWithoutUsuarioInput
+  resenas?: Prisma.resenasUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type usuariosCreateOrConnectWithoutPedidosInput = {
@@ -650,6 +681,7 @@ export type usuariosUpdateWithoutPedidosInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   direcciones_envio?: Prisma.direcciones_envioUpdateManyWithoutUsuarioNestedInput
   carrito_items?: Prisma.carrito_itemsUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUpdateManyWithoutUsuarioNestedInput
 }
 
 export type usuariosUncheckedUpdateWithoutPedidosInput = {
@@ -662,6 +694,73 @@ export type usuariosUncheckedUpdateWithoutPedidosInput = {
   fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   direcciones_envio?: Prisma.direcciones_envioUncheckedUpdateManyWithoutUsuarioNestedInput
   carrito_items?: Prisma.carrito_itemsUncheckedUpdateManyWithoutUsuarioNestedInput
+  resenas?: Prisma.resenasUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type usuariosCreateWithoutResenasInput = {
+  nombre_completo: string
+  correo: string
+  password_hash: string
+  telefono?: string | null
+  rol: string
+  fecha_registro?: Date | string
+  direcciones_envio?: Prisma.direcciones_envioCreateNestedManyWithoutUsuarioInput
+  carrito_items?: Prisma.carrito_itemsCreateNestedManyWithoutUsuarioInput
+  pedidos?: Prisma.pedidosCreateNestedManyWithoutUsuarioInput
+}
+
+export type usuariosUncheckedCreateWithoutResenasInput = {
+  id_usuario?: number
+  nombre_completo: string
+  correo: string
+  password_hash: string
+  telefono?: string | null
+  rol: string
+  fecha_registro?: Date | string
+  direcciones_envio?: Prisma.direcciones_envioUncheckedCreateNestedManyWithoutUsuarioInput
+  carrito_items?: Prisma.carrito_itemsUncheckedCreateNestedManyWithoutUsuarioInput
+  pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type usuariosCreateOrConnectWithoutResenasInput = {
+  where: Prisma.usuariosWhereUniqueInput
+  create: Prisma.XOR<Prisma.usuariosCreateWithoutResenasInput, Prisma.usuariosUncheckedCreateWithoutResenasInput>
+}
+
+export type usuariosUpsertWithoutResenasInput = {
+  update: Prisma.XOR<Prisma.usuariosUpdateWithoutResenasInput, Prisma.usuariosUncheckedUpdateWithoutResenasInput>
+  create: Prisma.XOR<Prisma.usuariosCreateWithoutResenasInput, Prisma.usuariosUncheckedCreateWithoutResenasInput>
+  where?: Prisma.usuariosWhereInput
+}
+
+export type usuariosUpdateToOneWithWhereWithoutResenasInput = {
+  where?: Prisma.usuariosWhereInput
+  data: Prisma.XOR<Prisma.usuariosUpdateWithoutResenasInput, Prisma.usuariosUncheckedUpdateWithoutResenasInput>
+}
+
+export type usuariosUpdateWithoutResenasInput = {
+  nombre_completo?: Prisma.StringFieldUpdateOperationsInput | string
+  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  direcciones_envio?: Prisma.direcciones_envioUpdateManyWithoutUsuarioNestedInput
+  carrito_items?: Prisma.carrito_itemsUpdateManyWithoutUsuarioNestedInput
+  pedidos?: Prisma.pedidosUpdateManyWithoutUsuarioNestedInput
+}
+
+export type usuariosUncheckedUpdateWithoutResenasInput = {
+  id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre_completo?: Prisma.StringFieldUpdateOperationsInput | string
+  correo?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_registro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  direcciones_envio?: Prisma.direcciones_envioUncheckedUpdateManyWithoutUsuarioNestedInput
+  carrito_items?: Prisma.carrito_itemsUncheckedUpdateManyWithoutUsuarioNestedInput
+  pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 
@@ -673,12 +772,14 @@ export type UsuariosCountOutputType = {
   direcciones_envio: number
   carrito_items: number
   pedidos: number
+  resenas: number
 }
 
 export type UsuariosCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   direcciones_envio?: boolean | UsuariosCountOutputTypeCountDirecciones_envioArgs
   carrito_items?: boolean | UsuariosCountOutputTypeCountCarrito_itemsArgs
   pedidos?: boolean | UsuariosCountOutputTypeCountPedidosArgs
+  resenas?: boolean | UsuariosCountOutputTypeCountResenasArgs
 }
 
 /**
@@ -712,6 +813,13 @@ export type UsuariosCountOutputTypeCountPedidosArgs<ExtArgs extends runtime.Type
   where?: Prisma.pedidosWhereInput
 }
 
+/**
+ * UsuariosCountOutputType without action
+ */
+export type UsuariosCountOutputTypeCountResenasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.resenasWhereInput
+}
+
 
 export type usuariosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_usuario?: boolean
@@ -724,6 +832,7 @@ export type usuariosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   direcciones_envio?: boolean | Prisma.usuarios$direcciones_envioArgs<ExtArgs>
   carrito_items?: boolean | Prisma.usuarios$carrito_itemsArgs<ExtArgs>
   pedidos?: boolean | Prisma.usuarios$pedidosArgs<ExtArgs>
+  resenas?: boolean | Prisma.usuarios$resenasArgs<ExtArgs>
   _count?: boolean | Prisma.UsuariosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuarios"]>
 
@@ -762,6 +871,7 @@ export type usuariosInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   direcciones_envio?: boolean | Prisma.usuarios$direcciones_envioArgs<ExtArgs>
   carrito_items?: boolean | Prisma.usuarios$carrito_itemsArgs<ExtArgs>
   pedidos?: boolean | Prisma.usuarios$pedidosArgs<ExtArgs>
+  resenas?: boolean | Prisma.usuarios$resenasArgs<ExtArgs>
   _count?: boolean | Prisma.UsuariosCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usuariosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -773,6 +883,7 @@ export type $usuariosPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     direcciones_envio: Prisma.$direcciones_envioPayload<ExtArgs>[]
     carrito_items: Prisma.$carrito_itemsPayload<ExtArgs>[]
     pedidos: Prisma.$pedidosPayload<ExtArgs>[]
+    resenas: Prisma.$resenasPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_usuario: number
@@ -1179,6 +1290,7 @@ export interface Prisma__usuariosClient<T, Null = never, ExtArgs extends runtime
   direcciones_envio<T extends Prisma.usuarios$direcciones_envioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuarios$direcciones_envioArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$direcciones_envioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   carrito_items<T extends Prisma.usuarios$carrito_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuarios$carrito_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$carrito_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pedidos<T extends Prisma.usuarios$pedidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuarios$pedidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resenas<T extends Prisma.usuarios$resenasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuarios$resenasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$resenasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1677,6 +1789,30 @@ export type usuarios$pedidosArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.PedidosScalarFieldEnum | Prisma.PedidosScalarFieldEnum[]
+}
+
+/**
+ * usuarios.resenas
+ */
+export type usuarios$resenasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the resenas
+   */
+  select?: Prisma.resenasSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the resenas
+   */
+  omit?: Prisma.resenasOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.resenasInclude<ExtArgs> | null
+  where?: Prisma.resenasWhereInput
+  orderBy?: Prisma.resenasOrderByWithRelationInput | Prisma.resenasOrderByWithRelationInput[]
+  cursor?: Prisma.resenasWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ResenasScalarFieldEnum | Prisma.ResenasScalarFieldEnum[]
 }
 
 /**

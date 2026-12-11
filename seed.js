@@ -10,6 +10,7 @@ function hashPassword(password) {
 
 async function main() {
   await prisma.$transaction([
+    prisma.resenas.deleteMany(),
     prisma.detalle_pedido.deleteMany(),
     prisma.pedidos.deleteMany(),
     prisma.carrito_items.deleteMany(),
@@ -188,6 +189,30 @@ async function main() {
   console.log(`- Categorías: 3`);
   console.log(`- Productos: ${productos.length}`);
   console.log("- Direcciones, carrito y 1 pedido de ejemplo");
+
+  await prisma.resenas.createMany({
+    data: [
+      {
+        id_usuario: cliente.id_usuario,
+        id_producto: productos[0].id_producto,
+        calificacion: 5,
+        comentario: "Excelente café, muy aromático.",
+      },
+      {
+        id_usuario: cliente.id_usuario,
+        id_producto: productos[4].id_producto,
+        calificacion: 4,
+        comentario: "El brownie estaba delicioso.",
+      },
+      {
+        id_usuario: admin.id_usuario,
+        id_producto: productos[5].id_producto,
+        calificacion: 5,
+        comentario: "El cheesecake es mi favorito.",
+      },
+    ],
+  });
+  console.log("- Reseñas: 3 de ejemplo");
 }
 
 main()

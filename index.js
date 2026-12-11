@@ -10,10 +10,13 @@ import usuariosRoutes from "./src/routes/usuarios.routes.js";
 import direccionesRoutes from "./src/routes/direcciones.routes.js";
 import carritoRoutes from "./src/routes/carrito.routes.js";
 import pedidosRoutes from "./src/routes/pedidos.routes.js";
+// Tarea: importar las rutas del nuevo recurso "resenas"
+import resenasRoutes from "./src/routes/resenas.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const routers = [authRoutes, productosRoutes, categoriasRoutes, usuariosRoutes, direccionesRoutes, carritoRoutes, pedidosRoutes];
+// Tarea: registrar las rutas de resenas junto al resto de routers
+const routers = [authRoutes, productosRoutes, categoriasRoutes, usuariosRoutes, direccionesRoutes, carritoRoutes, pedidosRoutes, resenasRoutes];
 
 app.use(express.json());
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi));

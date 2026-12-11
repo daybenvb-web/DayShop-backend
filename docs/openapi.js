@@ -139,24 +139,74 @@ export default {
         "/api/productos": {
             get: {
                 tags: ["Productos"],
-                summary: "Lista todos los productos",
+                summary: "Lista productos con paginación y filtros",
+                parameters: [
+                    {
+                        name: "page",
+                        in: "query",
+                        required: false,
+                        description: "Número de página (>= 1)",
+                        schema: { type: "integer", minimum: 1, default: 1 },
+                        example: 1
+                    },
+                    {
+                        name: "limit",
+                        in: "query",
+                        required: false,
+                        description: "Registros por página (máximo 50)",
+                        schema: { type: "integer", minimum: 1, maximum: 50, default: 10 },
+                        example: 10
+                    },
+                    {
+                        name: "id_categoria",
+                        in: "query",
+                        required: false,
+                        description: "Filtra por categoría (relación)",
+                        schema: { type: "integer" },
+                        example: 1
+                    },
+                    {
+                        name: "nombre",
+                        in: "query",
+                        required: false,
+                        description: "Filtra por nombre (búsqueda parcial, insensible a mayúsculas)",
+                        schema: { type: "string" },
+                        example: "café"
+                    }
+                ],
                 responses: {
                     200: {
-                        description: "Lista de productos",
+                        description: "Lista paginada de productos con su categoría",
                         content: {
                             "application/json": {
-                                example: [
-                                    {
-                                        id_producto: 1,
-                                        id_categoria: 1,
-                                        nombre: "Café americano",
-                                        descripcion: "Café negro de 12 oz",
-                                        precio: "4500.00",
-                                        stock: 100,
-                                        url_imagen: null,
-                                        disponible: true
+                                example: {
+                                    data: [
+                                        {
+                                            id_producto: 1,
+                                            id_categoria: 1,
+                                            nombre: "Café americano",
+                                            descripcion: "Café negro de 12 oz",
+                                            precio: "4500.00",
+                                            stock: 100,
+                                            url_imagen: null,
+                                            disponible: true,
+                                            categoria: {
+                                                id_categoria: 1,
+                                                nombre: "Bebidas",
+                                                descripcion: "Bebidas frías y calientes",
+                                                activa: true
+                                            }
+                                        }
+                                    ],
+                                    meta: {
+                                        page: 1,
+                                        limit: 10,
+                                        total: 1,
+                                        totalPages: 1,
+                                        hasNextPage: false,
+                                        hasPrevPage: false
                                     }
-                                ]
+                                }
                             }
                         }
                     }
@@ -165,6 +215,7 @@ export default {
             post: {
                 tags: ["Productos"],
                 summary: "Crea un producto",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -181,7 +232,7 @@ export default {
                     }
                 },
                 responses: {
-                    201: { description: "Producto creado" },
+                    200: { description: "Producto creado" },
                     400: { description: "Datos inválidos" }
                 }
             }
@@ -207,6 +258,7 @@ export default {
             put: {
                 tags: ["Productos"],
                 summary: "Actualiza un producto",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     {
                         name: "id",
@@ -232,6 +284,7 @@ export default {
             delete: {
                 tags: ["Productos"],
                 summary: "Elimina un producto",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     {
                         name: "id",
@@ -256,6 +309,7 @@ export default {
             post: {
                 tags: ["Categorías"],
                 summary: "Crea una categoría",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -283,6 +337,7 @@ export default {
             post: {
                 tags: ["Usuarios"],
                 summary: "Crea un usuario",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -312,6 +367,7 @@ export default {
             post: {
                 tags: ["Direcciones"],
                 summary: "Crea una dirección de envío",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -343,6 +399,7 @@ export default {
             post: {
                 tags: ["Carrito"],
                 summary: "Agrega un producto al carrito",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -371,6 +428,7 @@ export default {
             post: {
                 tags: ["Pedidos"],
                 summary: "Crea un pedido con sus items",
+                security: [{ bearerAuth: [] }],
                 requestBody: {
                     required: true,
                     content: {
@@ -410,6 +468,7 @@ export default {
             delete: {
                 tags: ["Categorías"],
                 summary: "Elimina una categoría",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -422,6 +481,7 @@ export default {
             put: {
                 tags: ["Categorías"],
                 summary: "Actualiza una categoría",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -455,6 +515,7 @@ export default {
             delete: {
                 tags: ["Usuarios"],
                 summary: "Elimina un usuario",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 2 }
                 ],
@@ -467,6 +528,7 @@ export default {
             put: {
                 tags: ["Usuarios"],
                 summary: "Actualiza un usuario",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 2 }
                 ],
@@ -500,6 +562,7 @@ export default {
             delete: {
                 tags: ["Direcciones"],
                 summary: "Elimina una dirección de envío",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -512,6 +575,7 @@ export default {
             put: {
                 tags: ["Direcciones"],
                 summary: "Actualiza una dirección de envío",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -545,6 +609,7 @@ export default {
             delete: {
                 tags: ["Carrito"],
                 summary: "Elimina un item del carrito",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -556,6 +621,7 @@ export default {
             put: {
                 tags: ["Carrito"],
                 summary: "Actualiza la cantidad o producto de un item del carrito",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -589,6 +655,7 @@ export default {
             delete: {
                 tags: ["Pedidos"],
                 summary: "Elimina un pedido y su detalle",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -600,6 +667,7 @@ export default {
             put: {
                 tags: ["Pedidos"],
                 summary: "Actualiza un pedido (estado, dirección, costo de envío o items)",
+                security: [{ bearerAuth: [] }],
                 parameters: [
                     { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
                 ],
@@ -622,6 +690,81 @@ export default {
                     200: { description: "Pedido actualizado" },
                     400: { description: "Datos inválidos" },
                     404: { description: "Pedido, dirección o producto no encontrado" }
+                }
+            }
+        },
+        "/api/resenas": {
+            get: {
+                tags: ["Reseñas"],
+                summary: "Lista todas las reseñas",
+                responses: { 200: { description: "Lista de reseñas con usuario y producto" } }
+            },
+            post: {
+                tags: ["Reseñas"],
+                summary: "Crea una reseña de un producto",
+                security: [{ bearerAuth: [] }],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            example: {
+                                id_usuario: 2,
+                                id_producto: 1,
+                                calificacion: 5,
+                                comentario: "Excelente café"
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    201: { description: "Reseña creada" },
+                    400: { description: "Datos inválidos o id relacionado inexistente" }
+                }
+            }
+        },
+        "/api/resenas/{id}": {
+            get: {
+                tags: ["Reseñas"],
+                summary: "Obtiene una reseña por id",
+                parameters: [
+                    { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
+                ],
+                responses: {
+                    200: { description: "Reseña encontrada" },
+                    404: { description: "Reseña no encontrada" }
+                }
+            },
+            put: {
+                tags: ["Reseñas"],
+                summary: "Actualiza una reseña",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        "application/json": {
+                            example: { calificacion: 4, comentario: "Muy bueno" }
+                        }
+                    }
+                },
+                responses: {
+                    200: { description: "Reseña actualizada" },
+                    400: { description: "Datos inválidos" },
+                    404: { description: "Reseña no encontrada" }
+                }
+            },
+            delete: {
+                tags: ["Reseñas"],
+                summary: "Elimina una reseña",
+                security: [{ bearerAuth: [] }],
+                parameters: [
+                    { name: "id", in: "path", required: true, schema: { type: "integer" }, example: 1 }
+                ],
+                responses: {
+                    200: { description: "Reseña eliminada" },
+                    404: { description: "Reseña no encontrada" }
                 }
             }
         }

@@ -52,3 +52,8 @@ export type pedidos = Prisma.pedidosModel
  * 
  */
 export type detalle_pedido = Prisma.detalle_pedidoModel
+/**
+ * Model resenas
+ * 
+ */
+export type resenas = Prisma.resenasModel

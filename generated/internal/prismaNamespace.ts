@@ -403,7 +403,8 @@ export const ModelName = {
   productos: 'productos',
   carrito_items: 'carrito_items',
   pedidos: 'pedidos',
-  detalle_pedido: 'detalle_pedido'
+  detalle_pedido: 'detalle_pedido',
+  resenas: 'resenas'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuarios" | "direcciones_envio" | "categorias" | "productos" | "carrito_items" | "pedidos" | "detalle_pedido"
+    modelProps: "usuarios" | "direcciones_envio" | "categorias" | "productos" | "carrito_items" | "pedidos" | "detalle_pedido" | "resenas"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    resenas: {
+      payload: Prisma.$resenasPayload<ExtArgs>
+      fields: Prisma.resenasFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.resenasFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.resenasFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        findFirst: {
+          args: Prisma.resenasFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.resenasFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        findMany: {
+          args: Prisma.resenasFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>[]
+        }
+        create: {
+          args: Prisma.resenasCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        createMany: {
+          args: Prisma.resenasCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.resenasCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>[]
+        }
+        delete: {
+          args: Prisma.resenasDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        update: {
+          args: Prisma.resenasUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        deleteMany: {
+          args: Prisma.resenasDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.resenasUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.resenasUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>[]
+        }
+        upsert: {
+          args: Prisma.resenasUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$resenasPayload>
+        }
+        aggregate: {
+          args: Prisma.ResenasAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResenas>
+        }
+        groupBy: {
+          args: Prisma.resenasGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResenasGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.resenasCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResenasCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1064,6 +1139,18 @@ export const Detalle_pedidoScalarFieldEnum = {
 } as const
 
 export type Detalle_pedidoScalarFieldEnum = (typeof Detalle_pedidoScalarFieldEnum)[keyof typeof Detalle_pedidoScalarFieldEnum]
+
+
+export const ResenasScalarFieldEnum = {
+  id_resena: 'id_resena',
+  id_usuario: 'id_usuario',
+  id_producto: 'id_producto',
+  calificacion: 'calificacion',
+  comentario: 'comentario',
+  creada_en: 'creada_en'
+} as const
+
+export type ResenasScalarFieldEnum = (typeof ResenasScalarFieldEnum)[keyof typeof ResenasScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1330,6 +1417,7 @@ export type GlobalOmitConfig = {
   carrito_items?: Prisma.carrito_itemsOmit
   pedidos?: Prisma.pedidosOmit
   detalle_pedido?: Prisma.detalle_pedidoOmit
+  resenas?: Prisma.resenasOmit
 }
 
 /* Types for Logging */

@@ -23,6 +23,8 @@ model usuarios {
   direcciones_envio direcciones_envio[]
   carrito_items     carrito_items[]
   pedidos           pedidos[]
+  // Tarea: relación 1:N (un usuario puede tener muchas reseñas)
+  resenas           resenas[]
 }
 
 model direcciones_envio {
@@ -62,6 +64,8 @@ model productos {
   categoria      categorias?      @relation(fields: [id_categoria], references: [id_categoria])
   carrito_items  carrito_items[]
   detalle_pedido detalle_pedido[]
+  // Tarea: relación 1:N (un producto puede tener muchas reseñas)
+  resenas        resenas[]
 
   @@index([id_categoria])
 }
@@ -112,11 +116,24 @@ model detalle_pedido {
   @@index([id_producto])
 }
 
-model Usuario {
-  id        Int      @id @default(autoincrement())
-  nombre    String
-  email     String   @unique
-  password  String
-  rol       String   @default("usuario")
-  createdAt DateTime @default(now())
+// Tarea: nuevo recurso "resenas" con dos relaciones 1:N
+// - usuarios  1:N resenas
+// - productos 1:N resenas
+model resenas {
+  id_resena    Int      @id @default(autoincrement())
+  id_usuario   Int
+  id_producto  Int
+  calificacion Int      @db.SmallInt
+  comentario   String?  @db.Text
+  creada_en    DateTime @default(now()) @db.Timestamp(6)
+
+  // Relaciones: cada reseña pertenece a un usuario y a un producto
+  usuario  usuarios  @relation(fields: [id_usuario], references: [id_usuario])
+  producto productos @relation(fields: [id_producto], references: [id_producto])
+
+  // Un usuario solo puede reseñar una vez el mismo producto
+  @@unique([id_usuario, id_producto])
+  @@index([id_usuario])
+  @@index([id_producto])
 }
+

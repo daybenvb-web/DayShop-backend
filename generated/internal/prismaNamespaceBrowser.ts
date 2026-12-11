@@ -57,7 +57,8 @@ export const ModelName = {
   productos: 'productos',
   carrito_items: 'carrito_items',
   pedidos: 'pedidos',
-  detalle_pedido: 'detalle_pedido'
+  detalle_pedido: 'detalle_pedido',
+  resenas: 'resenas'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -160,6 +161,18 @@ export const Detalle_pedidoScalarFieldEnum = {
 } as const
 
 export type Detalle_pedidoScalarFieldEnum = (typeof Detalle_pedidoScalarFieldEnum)[keyof typeof Detalle_pedidoScalarFieldEnum]
+
+
+export const ResenasScalarFieldEnum = {
+  id_resena: 'id_resena',
+  id_usuario: 'id_usuario',
+  id_producto: 'id_producto',
+  calificacion: 'calificacion',
+  comentario: 'comentario',
+  creada_en: 'creada_en'
+} as const
+
+export type ResenasScalarFieldEnum = (typeof ResenasScalarFieldEnum)[keyof typeof ResenasScalarFieldEnum]
 
 
 export const SortOrder = {

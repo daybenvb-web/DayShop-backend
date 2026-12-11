@@ -8,7 +8,6 @@ const productoSchema = z.object({
   stock: z.number().int().min(0).default(0),
   url_imagen: z.string().url("Debe ser una URL válida").optional().nullable(),
   disponible: z.boolean().default(true),
-  fecha: z.coerce.date().optional(),
 });
 
 const productoActualizarSchema = z.object({

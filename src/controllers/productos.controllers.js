@@ -7,11 +7,43 @@ const parseId = (value) => {
 
 export const listar = async (req, res, next) => {
   try {
-    const productos = await prisma.productos.findMany({
-      orderBy: { id_producto: "asc" },
-      include: { categoria: true },
+    // Paginación: page y limit (limit con tope máximo)
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(50, Number(req.query.limit) || 10);
+    const skip = (page - 1) * limit;
+
+    // Filtros: por relación (categoría) y por texto (nombre)
+    const { id_categoria, nombre } = req.query;
+
+    const where = {
+      ...(id_categoria && { id_categoria: Number(id_categoria) }),
+      ...(nombre && { nombre: { contains: nombre, mode: "insensitive" } }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.productos.count({ where }),
+      prisma.productos.findMany({
+        where,
+        include: { categoria: true },
+        orderBy: { id_producto: "asc" },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    const totalPages = Math.ceil(total / limit);
+
+    res.json({
+      data,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPrevPage: page > 1,
+      },
     });
-    res.json(productos);
   } catch (err) {
     next(err);
   }
@@ -62,7 +94,7 @@ export const crear = async (req, res, next) => {
       },
     });
 
-    res.status(201).json(nuevo);
+    res.status(200).json(nuevo);
   } catch (err) {
     next(err);
   }
