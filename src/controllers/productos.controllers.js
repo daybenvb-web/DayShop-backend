@@ -149,8 +149,11 @@ export const eliminar = async (req, res, next) => {
     }
 
     await prisma.productos.delete({ where: { id_producto: id } });
-    res.json({ mensaje: "Producto eliminado correctamente", id_producto: id });
+    res.status(204).send();
   } catch (err) {
+    if (err.code === "P2003") {
+      return res.status(409).json({ error: "El producto tiene registros asociados" });
+    }
     next(err);
   }
 };
