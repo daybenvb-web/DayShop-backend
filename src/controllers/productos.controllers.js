@@ -1,4 +1,10 @@
 import prisma from "../prisma.js";
+import {
+  paginar,
+  metaPaginacion,
+  enteroPositivo,
+  textoBusqueda,
+} from "../utils/pagination.js";
 
 const parseId = (value) => {
   const id = Number(value);
@@ -7,17 +13,18 @@ const parseId = (value) => {
 
 export const listar = async (req, res, next) => {
   try {
-    // Paginación: page y limit (limit con tope máximo)
-    const page = Math.max(1, Number(req.query.page) || 1);
-    const limit = Math.min(50, Number(req.query.limit) || 10);
-    const skip = (page - 1) * limit;
+    const { page, limit, skip } = paginar(req.query);
+    const { id_categoria, nombre, disponible } = req.query;
 
-    // Filtros: por relación (categoría) y por texto (nombre)
-    const { id_categoria, nombre } = req.query;
+    const categoriaId = enteroPositivo(id_categoria);
+    const busqueda = textoBusqueda(nombre);
 
     const where = {
-      ...(id_categoria && { id_categoria: Number(id_categoria) }),
-      ...(nombre && { nombre: { contains: nombre, mode: "insensitive" } }),
+      ...(categoriaId && { id_categoria: categoriaId }),
+      ...(busqueda && { nombre: { contains: busqueda, mode: "insensitive" } }),
+      ...((disponible === "true" || disponible === "false") && {
+        disponible: disponible === "true",
+      }),
     };
 
     const [total, data] = await Promise.all([
@@ -31,19 +38,7 @@ export const listar = async (req, res, next) => {
       }),
     ]);
 
-    const totalPages = Math.ceil(total / limit);
-
-    res.json({
-      data,
-      meta: {
-        page,
-        limit,
-        total,
-        totalPages,
-        hasNextPage: page < totalPages,
-        hasPrevPage: page > 1,
-      },
-    });
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }
@@ -152,7 +147,7 @@ export const eliminar = async (req, res, next) => {
     res.status(204).send();
   } catch (err) {
     if (err.code === "P2003") {
-      return res.status(409).json({ error: "El producto tiene registros asociados" });
+      return res.status(400).json({ error: "El producto tiene registros asociados" });
     }
     next(err);
   }

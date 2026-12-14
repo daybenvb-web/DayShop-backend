@@ -1,4 +1,5 @@
 import prisma from "../prisma.js";
+import { paginar, metaPaginacion, enteroPositivo } from "../utils/pagination.js";
 
 export const crear = async (req, res, next) => {
   try {
@@ -85,14 +86,31 @@ export const actualizar = async (req, res, next) => {
 
 export const listar = async (req, res, next) => {
   try {
-    const items = await prisma.carrito_items.findMany({
-      orderBy: { id_item: "asc" },
-      include: {
-        producto: { select: { id_producto: true, nombre: true, precio: true } },
-        usuario: { select: { id_usuario: true, nombre_completo: true } },
-      },
-    });
-    res.json(items);
+    const { page, limit, skip } = paginar(req.query);
+    const { id_usuario, id_producto } = req.query;
+    const usuarioId = enteroPositivo(id_usuario);
+    const productoId = enteroPositivo(id_producto);
+
+    const where = {
+      ...(usuarioId && { id_usuario: usuarioId }),
+      ...(productoId && { id_producto: productoId }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.carrito_items.count({ where }),
+      prisma.carrito_items.findMany({
+        where,
+        orderBy: { id_item: "asc" },
+        include: {
+          producto: { select: { id_producto: true, nombre: true, precio: true } },
+          usuario: { select: { id_usuario: true, nombre_completo: true } },
+        },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }

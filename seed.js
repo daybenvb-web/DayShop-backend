@@ -1,12 +1,6 @@
 import "dotenv/config";
-import crypto from "node:crypto";
 import prisma from "./src/prisma.js";
-
-function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${hash}`;
-}
+import { hashPassword } from "./src/utils/password.js";
 
 async function main() {
   await prisma.$transaction([

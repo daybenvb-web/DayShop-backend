@@ -1,4 +1,5 @@
 import prisma from "../prisma.js";
+import { paginar, metaPaginacion, textoBusqueda } from "../utils/pagination.js";
 
 export const crear = async (req, res, next) => {
   try {
@@ -68,11 +69,29 @@ export const actualizar = async (req, res, next) => {
 
 export const listar = async (req, res, next) => {
   try {
-    const categorias = await prisma.categorias.findMany({
-      orderBy: { id_categoria: "asc" },
-      include: { _count: { select: { productos: true } } },
-    });
-    res.json(categorias);
+    const { page, limit, skip } = paginar(req.query);
+    const { nombre, activa } = req.query;
+    const busqueda = textoBusqueda(nombre);
+
+    const where = {
+      ...(busqueda && { nombre: { contains: busqueda, mode: "insensitive" } }),
+      ...((activa === "true" || activa === "false") && {
+        activa: activa === "true",
+      }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.categorias.count({ where }),
+      prisma.categorias.findMany({
+        where,
+        orderBy: { id_categoria: "asc" },
+        include: { _count: { select: { productos: true } } },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }

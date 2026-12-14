@@ -1,5 +1,6 @@
 import prisma from "../prisma.js";
 import { hashPassword } from "../utils/password.js";
+import { paginar, metaPaginacion, textoBusqueda } from "../utils/pagination.js";
 
 export const crear = async (req, res, next) => {
   try {
@@ -100,11 +101,33 @@ const camposPublicos = {
 
 export const listar = async (req, res, next) => {
   try {
-    const usuarios = await prisma.usuarios.findMany({
-      orderBy: { id_usuario: "asc" },
-      select: camposPublicos,
-    });
-    res.json(usuarios);
+    const { page, limit, skip } = paginar(req.query);
+    const { rol, correo, nombre_completo } = req.query;
+    const busquedaCorreo = textoBusqueda(correo);
+    const busquedaNombre = textoBusqueda(nombre_completo);
+
+    const where = {
+      ...(rol && { rol: String(rol).toUpperCase() }),
+      ...(busquedaCorreo && {
+        correo: { contains: busquedaCorreo, mode: "insensitive" },
+      }),
+      ...(busquedaNombre && {
+        nombre_completo: { contains: busquedaNombre, mode: "insensitive" },
+      }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.usuarios.count({ where }),
+      prisma.usuarios.findMany({
+        where,
+        orderBy: { id_usuario: "asc" },
+        select: camposPublicos,
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }

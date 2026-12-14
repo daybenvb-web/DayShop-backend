@@ -1,4 +1,10 @@
 import prisma from "../prisma.js";
+import {
+  paginar,
+  metaPaginacion,
+  enteroPositivo,
+  textoBusqueda,
+} from "../utils/pagination.js";
 
 export const crear = async (req, res, next) => {
   try {
@@ -114,13 +120,32 @@ export const actualizar = async (req, res, next) => {
 
 export const listar = async (req, res, next) => {
   try {
-    const direcciones = await prisma.direcciones_envio.findMany({
-      orderBy: { id_direccion: "asc" },
-      include: {
-        usuario: { select: { id_usuario: true, nombre_completo: true } },
-      },
-    });
-    res.json(direcciones);
+    const { page, limit, skip } = paginar(req.query);
+    const { id_usuario, ciudad } = req.query;
+    const usuarioId = enteroPositivo(id_usuario);
+    const busquedaCiudad = textoBusqueda(ciudad);
+
+    const where = {
+      ...(usuarioId && { id_usuario: usuarioId }),
+      ...(busquedaCiudad && {
+        ciudad: { contains: busquedaCiudad, mode: "insensitive" },
+      }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.direcciones_envio.count({ where }),
+      prisma.direcciones_envio.findMany({
+        where,
+        orderBy: { id_direccion: "asc" },
+        include: {
+          usuario: { select: { id_usuario: true, nombre_completo: true } },
+        },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }

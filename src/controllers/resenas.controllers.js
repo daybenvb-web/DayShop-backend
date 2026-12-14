@@ -1,5 +1,6 @@
 // Tarea: CRUD del recurso "resenas" (dos relaciones 1:N con usuarios y productos)
 import prisma from "../prisma.js";
+import { paginar, metaPaginacion, enteroPositivo } from "../utils/pagination.js";
 
 // Relaciones que se incluyen al leer una reseña
 const includeResena = {
@@ -83,11 +84,30 @@ export const actualizar = async (req, res, next) => {
 
 export const listar = async (req, res, next) => {
   try {
-    const resenas = await prisma.resenas.findMany({
-      orderBy: { id_resena: "asc" },
-      include: includeResena,
-    });
-    res.json(resenas);
+    const { page, limit, skip } = paginar(req.query);
+    const { id_usuario, id_producto, calificacion } = req.query;
+    const usuarioId = enteroPositivo(id_usuario);
+    const productoId = enteroPositivo(id_producto);
+    const calificacionValor = enteroPositivo(calificacion);
+
+    const where = {
+      ...(usuarioId && { id_usuario: usuarioId }),
+      ...(productoId && { id_producto: productoId }),
+      ...(calificacionValor && { calificacion: calificacionValor }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.resenas.count({ where }),
+      prisma.resenas.findMany({
+        where,
+        orderBy: { id_resena: "asc" },
+        include: includeResena,
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }

@@ -39,7 +39,36 @@ app.get("/api/db-health", async (req, res) => {
 app.use((req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
 app.use((err, req, res, next) => {
   console.error(err);
+
+  // Llave foránea inválida o registro relacionado en uso: nunca 500
+  if (err.code === "P2003") {
+    return res.status(400).json({
+      error: "Llave foránea inválida: el registro relacionado no existe o está en uso",
+      detalle: err.meta?.field_name || err.message,
+    });
+  }
+
+  // Registro no encontrado en operaciones de Prisma
+  if (err.code === "P2025") {
+    return res.status(404).json({
+      error: "Registro no encontrado",
+      detalle: err.message,
+    });
+  }
+
+  // Restricción única duplicada
+  if (err.code === "P2002") {
+    return res.status(409).json({
+      error: "El registro ya existe",
+      detalle: err.meta?.target || err.message,
+    });
+  }
+
   const status = err.status || 500;
-  res.status(status).json({ error: status === 500 ? "Error interno del servidor" : err.message, ...(err.detalles ? { detalles: err.detalles } : {}), detalle: err.message });
+  res.status(status).json({
+    error: status === 500 ? "Error interno del servidor" : err.message,
+    ...(err.detalles ? { detalles: err.detalles } : {}),
+    ...(status !== 500 ? { detalle: err.message } : {}),
+  });
 });
 app.listen(PORT, () => console.log("API lista"));

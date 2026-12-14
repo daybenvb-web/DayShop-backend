@@ -1,4 +1,10 @@
 import prisma from "../prisma.js";
+import {
+  paginar,
+  metaPaginacion,
+  enteroPositivo,
+  textoBusqueda,
+} from "../utils/pagination.js";
 
 export const crear = async (req, res, next) => {
   try {
@@ -187,11 +193,28 @@ const includePedido = {
 
 export const listar = async (req, res, next) => {
   try {
-    const pedidos = await prisma.pedidos.findMany({
-      orderBy: { id_pedido: "desc" },
-      include: includePedido,
-    });
-    res.json(pedidos);
+    const { page, limit, skip } = paginar(req.query);
+    const { id_usuario, estado } = req.query;
+    const usuarioId = enteroPositivo(id_usuario);
+    const estadoPedido = textoBusqueda(estado);
+
+    const where = {
+      ...(usuarioId && { id_usuario: usuarioId }),
+      ...(estadoPedido && { estado: estadoPedido.toUpperCase() }),
+    };
+
+    const [total, data] = await Promise.all([
+      prisma.pedidos.count({ where }),
+      prisma.pedidos.findMany({
+        where,
+        orderBy: { id_pedido: "desc" },
+        include: includePedido,
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    res.json({ data, meta: metaPaginacion(page, limit, total) });
   } catch (err) {
     next(err);
   }
